@@ -1,0 +1,13 @@
+@use '../abstracts' as *;
+
+body {
+  @include text-preset-4;
+
+  font-family: $ff-base;
+  color: $color-grey-500;
+  background: $color-white;
+
+  @include tablet-up {
+    @include text-preset-3;
+  }
+}

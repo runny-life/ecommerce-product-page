@@ -1,0 +1,26 @@
+/*Colors*/
+$color-white: #ffffff;
+$color-black: #000000;
+$color-grey-50: #f6f8fd;
+$color-grey-100: #e4e9f2;
+$color-grey-300: #c3cad9;
+$color-grey-500: #69707d;
+$color-grey-950: #1d2026;
+$color-orange-300: #ffab6a;
+$color-orange-500: #ff7e1b;
+
+/*Fonts*/
+$ff-base: 'Kumbh Sans', sans-serif;
+$fw-regular: 400;
+$fw-bold: 700;
+
+/*Breakpoints*/
+$breakpoints: (
+  'tablet': 768,
+  'laptop': 1024,
+  'desktop': 1280,
+);
+$mobile-breakpoint: 'tablet';
+$base-font-size: 16px;
+$min-vw: 375px;
+$max-vw: 1440px;
