@@ -1,0 +1,20 @@
+// Colors — primary
+$color-orange: hsl(26, 100%, 55%);
+$color-pale-orange: hsl(25, 100%, 94%);
+
+// Colors — neutral
+$color-very-dark-blue: hsl(220, 13%, 13%);
+$color-dark-grayish-blue: hsl(219, 9%, 45%);
+$color-grayish-blue: hsl(220, 14%, 75%);
+$color-light-grayish-blue: hsl(223, 64%, 98%);
+$color-white: hsl(0, 0%, 100%);
+$color-black: hsl(0, 0%, 0%);
+
+// Typography
+$font-family: 'Kumbh Sans', sans-serif;
+$font-size-base: 1rem;
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+
+// Breakpoints
+$breakpoint-desktop: 62.5rem; // 1000px
