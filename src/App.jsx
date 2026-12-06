@@ -1,5 +1,4 @@
 function App() {
-
   return <p>ecommerce product page</p>
 }
 
