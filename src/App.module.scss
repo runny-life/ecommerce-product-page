@@ -1,4 +1,10 @@
 .main {
+  @include tablet {
+    margin-top: 3rem;
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+
   @include desktop {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

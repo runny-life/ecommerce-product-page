@@ -1,0 +1,102 @@
+.gallery {
+  @include desktop {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 28rem;
+  }
+}
+
+.main {
+  position: relative;
+}
+
+.mainImage {
+  display: block;
+  width: 100%;
+  height: 18.75rem;
+  object-fit: cover;
+
+  @include tablet {
+    border-radius: 0.9375rem;
+  }
+
+  @include desktop {
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: $color-white;
+  transform: translateY(-50%);
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  @include desktop {
+    display: none;
+  }
+}
+
+.arrowPrevious {
+  left: 1rem;
+}
+
+.arrowNext {
+  right: 1rem;
+}
+
+.thumbnails {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include desktop {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.9375rem;
+  }
+}
+
+.thumbnail {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.625rem;
+  background-color: $color-white;
+  overflow: hidden;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 100%;
+    transition: opacity 0.2s;
+  }
+
+  &:hover img {
+    opacity: 0.5;
+  }
+
+  &.isActive {
+    border-color: $color-orange;
+
+    img {
+      opacity: 0.3;
+    }
+  }
+}
