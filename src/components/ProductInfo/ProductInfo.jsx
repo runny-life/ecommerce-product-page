@@ -1,12 +1,28 @@
 import styles from './ProductInfo.module.scss'
-import { product } from '@/data/product.js'
 import { formatPrice } from '@/utils/formatPrice.js'
 import QuantityCounter from '@/components/QuantityCounter/QuantityCounter.jsx'
 import { useState } from 'react'
 import CartIcon from '@/components/icons/CartIcons.jsx'
+import { useCart } from '@/context/useCart.js'
+import { productImages, product } from '@/data/product.js'
 
 export default function ProductInfo() {
   const [quantity, setQuantity] = useState(0)
+
+  const { addItem } = useCart()
+
+  const handleAddToCart = () => {
+    addItem(
+      {
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        thumbnail: productImages[0].thumbnail,
+      },
+      quantity,
+    )
+    setQuantity(0)
+  }
 
   return (
     <div className={styles.info}>
@@ -35,6 +51,7 @@ export default function ProductInfo() {
           type="button"
           className={styles.addButton}
           disabled={quantity === 0}
+          onClick={handleAddToCart}
         >
           <CartIcon />
           Add to cart
