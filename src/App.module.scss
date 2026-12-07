@@ -1,0 +1,10 @@
+.main {
+  @include desktop {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 7rem;
+    max-width: 69.375rem;
+    margin: 5.5rem auto 0;
+  }
+}
