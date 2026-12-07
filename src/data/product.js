@@ -14,3 +14,5 @@ export const productImages = [
   { id: 3, full: image3, thumbnail: thumbnail3 },
   { id: 4, full: image4, thumbnail: thumbnail4 },
 ]
+
+export const productName = 'Fall Limited Edition Sneakers'

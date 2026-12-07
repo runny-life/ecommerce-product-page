@@ -1,0 +1,153 @@
+@use '../../styles/abstracts' as *;
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.main {
+  position: relative;
+}
+
+.mainButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+
+  @include desktop {
+    border-radius: 0.9375rem;
+    cursor: pointer;
+  }
+}
+
+.mainImage {
+  display: block;
+  width: 100%;
+  height: 18.75rem; // 300px на мобильном
+  object-fit: cover;
+
+  @include desktop {
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 0.9375rem; // 15px
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: $color-white;
+  transform: translateY(-50%);
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.arrowPrevious {
+  left: 1rem;
+}
+
+.arrowNext {
+  right: 1rem;
+}
+
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.9375rem; // 31px
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumbnail {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.625rem; // 10px
+  background-color: $color-white;
+  overflow: hidden;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 100%;
+    transition: opacity 0.2s;
+  }
+
+  &:hover img {
+    opacity: 0.5;
+  }
+
+  &.isActive {
+    border-color: $color-orange;
+
+    img {
+      opacity: 0.3;
+    }
+  }
+}
+
+.page {
+  @include desktop {
+    max-width: 27.8125rem; // 445px
+  }
+
+  .arrow {
+    @include desktop {
+      display: none;
+    }
+  }
+
+  .thumbnails {
+    display: none;
+
+    @include desktop {
+      display: grid;
+    }
+  }
+}
+
+.lightbox {
+  width: 100%;
+
+  .mainImage {
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 0.9375rem;
+  }
+
+  .arrow {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .arrowPrevious {
+    left: -1.75rem;
+  }
+
+  .arrowNext {
+    right: -1.75rem;
+  }
+
+  .thumbnails {
+    gap: 2rem;
+    width: 80%;
+    margin-inline: auto;
+  }
+}
