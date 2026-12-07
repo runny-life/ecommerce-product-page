@@ -51,6 +51,7 @@ Users should be able to:
 - [Vite](https://vite.dev/)
 - Prettier, Husky and lint-staged for code style and pre-commit checks
 - Conventional Commits for the git history
+- Vitest and React Testing Library for unit and integration tests
 
 ### What I learned
 
