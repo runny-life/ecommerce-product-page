@@ -14,3 +14,7 @@ body {
   color: $color-very-dark-blue;
   background-color: $color-white;
 }
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
