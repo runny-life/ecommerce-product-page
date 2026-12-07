@@ -1,20 +1,16 @@
 import { useState } from 'react'
-import Gallery from '../Gallery/Gallery.jsx'
-import Lightbox from '../Lightbox/LightBox.jsx'
+import Gallery from '@/components/Gallery/Gallery'
+import Lightbox from '@/components/Lightbox/Lightbox'
 import { productImages, product } from '@/data/product.js'
-
-const DESKTOP_QUERY = '(min-width: 90rem)'
+import { useMediaQuery } from '@/hooks/useMediaQuery.js'
+import { DESKTOP_QUERY } from '@/constants/breakpoints.js'
 
 export default function ProductGallery() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
+  const isDesktop = useMediaQuery(DESKTOP_QUERY)
 
-  const openLightbox = () => {
-    if (window.matchMedia(DESKTOP_QUERY).matches) {
-      setIsLightboxOpen(true)
-    }
-  }
-
+  const openLightbox = () => setIsLightboxOpen(true)
   const closeLightbox = () => setIsLightboxOpen(false)
 
   return (
@@ -23,11 +19,11 @@ export default function ProductGallery() {
         images={productImages}
         activeIndex={activeIndex}
         onChange={setActiveIndex}
-        onImageClick={openLightbox}
+        onImageClick={isDesktop ? openLightbox : undefined}
         productName={product.name}
       />
 
-      {isLightboxOpen && (
+      {isLightboxOpen && isDesktop && (
         <Lightbox
           images={productImages}
           initialIndex={activeIndex}
