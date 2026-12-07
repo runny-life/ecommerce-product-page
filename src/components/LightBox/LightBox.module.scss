@@ -1,8 +1,8 @@
 @use '../../styles/abstracts' as *;
 
 .dialog {
-  width: 100%;
-  height: 100%;
+  width: 100dvw;
+  height: 100dvh;
   max-width: none;
   max-height: none;
   padding: 0;
@@ -21,7 +21,7 @@
 }
 
 .content {
-  width: 34.375rem; // 550px
+  width: 34.375rem;
 }
 
 .close {

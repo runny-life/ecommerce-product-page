@@ -15,4 +15,13 @@ export const productImages = [
   { id: 4, full: image4, thumbnail: thumbnail4 },
 ]
 
-export const productName = 'Fall Limited Edition Sneakers'
+export const product = {
+  id: 'fall-limited-edition-sneakers',
+  company: 'Sneaker Company',
+  name: 'Fall Limited Edition Sneakers',
+  description:
+    'These low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer sole, they’ll withstand everything the weather can offer.',
+  price: 125,
+  originalPrice: 250,
+  discountPercent: 50,
+}

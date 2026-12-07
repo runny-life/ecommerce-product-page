@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import Gallery from '../Gallery/Gallery.jsx'
 import Lightbox from '../Lightbox/LightBox.jsx'
-import { productImages, productName } from '@/data/product.js'
+import { productImages, product } from '@/data/product.js'
 
-const DESKTOP_QUERY = '(min-width: 62.5rem)'
+const DESKTOP_QUERY = '(min-width: 90rem)'
 
 export default function ProductGallery() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -24,14 +24,14 @@ export default function ProductGallery() {
         activeIndex={activeIndex}
         onChange={setActiveIndex}
         onImageClick={openLightbox}
-        productName={productName}
+        productName={product.name}
       />
 
       {isLightboxOpen && (
         <Lightbox
           images={productImages}
           initialIndex={activeIndex}
-          productName={productName}
+          productName={product.name}
           onClose={closeLightbox}
         />
       )}

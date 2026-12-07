@@ -18,8 +18,12 @@
   background: none;
   cursor: default;
 
-  @include desktop {
+  @include tablet {
     border-radius: 0.9375rem;
+    overflow: hidden;
+  }
+
+  @include desktop {
     cursor: pointer;
   }
 }
@@ -27,13 +31,13 @@
 .mainImage {
   display: block;
   width: 100%;
-  height: 18.75rem; // 300px на мобильном
+  height: 18.75rem;
   object-fit: cover;
 
   @include desktop {
     height: auto;
     aspect-ratio: 1;
-    border-radius: 0.9375rem; // 15px
+    border-radius: 0.9375rem;
   }
 }
 
@@ -68,7 +72,7 @@
 .thumbnails {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.9375rem; // 31px
+  gap: 1.9375rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -79,7 +83,7 @@
   width: 100%;
   padding: 0;
   border: 2px solid transparent;
-  border-radius: 0.625rem; // 10px
+  border-radius: 0.625rem;
   background-color: $color-white;
   overflow: hidden;
   cursor: pointer;
