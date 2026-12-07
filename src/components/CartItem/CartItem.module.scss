@@ -1,0 +1,50 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.thumbnail {
+  flex-shrink: 0;
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 0.25rem;
+}
+
+.details {
+  flex: 1;
+  min-width: 0;
+}
+
+.name,
+.price {
+  margin: 0;
+  color: $color-dark-grayish-blue;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.total {
+  color: $color-very-dark-blue;
+}
+
+.remove {
+  flex-shrink: 0;
+  display: flex;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  img {
+    display: block;
+  }
+
+  &:hover img {
+    filter: brightness(0.5);
+  }
+}
