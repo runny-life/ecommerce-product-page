@@ -3,15 +3,13 @@ import styles from './Header.module.scss'
 import menuIcon from '@/assets/images/icon-menu.svg'
 import logo from '@/assets/images/logo.svg'
 import closeIcon from '@/assets/images/icon-close.svg'
-import cartIcon from '@/assets/images/icon-cart.svg'
 import avatar from '@/assets/images/image-avatar.png'
-import { useCart } from '@/context/useCart.js'
+import CartMenu from '@/components/CartMenu/CartMenu.jsx'
 
 const NAV_LINKS = ['Collections', 'Men', 'Women', 'About', 'Contact']
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const { totalQuantity } = useCart()
 
   const openMenu = () => setIsMenuOpen(true)
   const closeMenu = () => setIsMenuOpen(false)
@@ -61,18 +59,7 @@ export default function Header() {
       </div>
 
       <div className={styles.right}>
-        <button
-          type="button"
-          className={styles.cart}
-          aria-label={`Cart, ${totalQuantity} items`}
-        >
-          <img src={cartIcon} alt="" />
-          {totalQuantity > 0 && (
-            <span className={styles.badge} aria-hidden="true">
-              {totalQuantity}
-            </span>
-          )}
-        </button>
+        <CartMenu />
         <img className={styles.avatar} src={avatar} alt="User avatar" />
       </div>
 
