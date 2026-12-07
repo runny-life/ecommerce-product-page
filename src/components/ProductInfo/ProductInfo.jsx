@@ -1,8 +1,13 @@
 import styles from './ProductInfo.module.scss'
 import { product } from '@/data/product.js'
 import { formatPrice } from '@/utils/formatPrice.js'
+import QuantityCounter from '@/components/QuantityCounter/QuantityCounter.jsx'
+import { useState } from 'react'
+import CartIcon from '@/components/icons/CartIcons.jsx'
 
-function ProductInfo() {
+export default function ProductInfo() {
+  const [quantity, setQuantity] = useState(0)
+
   return (
     <div className={styles.info}>
       <p className={styles.company}>{product.company}</p>
@@ -22,8 +27,19 @@ function ProductInfo() {
           <s>{formatPrice(product.originalPrice)}</s>
         </p>
       </div>
+
+      <div className={styles.actions}>
+        <QuantityCounter value={quantity} onChange={setQuantity} />
+
+        <button
+          type="button"
+          className={styles.addButton}
+          disabled={quantity === 0}
+        >
+          <CartIcon />
+          Add to cart
+        </button>
+      </div>
     </div>
   )
 }
-
-export default ProductInfo

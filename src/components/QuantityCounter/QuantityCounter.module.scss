@@ -1,0 +1,38 @@
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.5rem;
+  border-radius: 0.625rem;
+  background-color: $color-light-grayish-blue;
+
+  @include desktop {
+    flex-shrink: 0;
+    width: 9.8125rem; // 157px
+  }
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    opacity: 0.6;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.value {
+  font-weight: $font-weight-bold;
+}
