@@ -24,10 +24,13 @@
   height: 18.75rem;
   object-fit: cover;
 
+  @include tablet {
+    border-radius: 0.9375rem;
+  }
+
   @include desktop {
     height: auto;
     aspect-ratio: 1;
-    border-radius: 0.9375rem;
   }
 }
 
