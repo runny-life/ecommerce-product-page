@@ -18,3 +18,7 @@ body {
 body:has(dialog[open]) {
   overflow: hidden;
 }
+
+button {
+  font: inherit;
+}
